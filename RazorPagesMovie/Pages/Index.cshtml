@@ -1,0 +1,55 @@
+﻿@page
+@model IndexModel
+
+<h2 class="mb-4">Movies</h2>
+
+<div class="row">
+    @foreach (var movie in Model.Movie)
+    {
+        <div class="col-md-4 col-lg-4 mb-4">
+            <!-- 3–4 columns -->
+            <div class="card h-100">
+
+                <!-- Image -->
+                @* <img src="@Url.Content(movie.PictureUri)" class="card-img-top" style="height:500px; object-fit:cover;"> *@
+
+                <div class="card-body">
+
+                    <!-- ✅ Rank | Title | Price row -->
+                    <div class="row fw-bold mb-2">
+                        <div class="col-3">
+                            #@movie.Rank
+                        </div>
+                        <div class="col-5">
+                            @movie.Title
+                        </div>
+                        <div class="col-3 text-end">
+                            $@movie.Price
+                        </div>
+                    </div>
+
+                    <img src="@Url.Content(movie.PictureUri)" class="card-img-top" style="height:500px; object-fit:cover;">
+
+
+                    <!-- Release Date -->
+                    <p class="mb-1">
+                        @movie.ReleaseDate.ToShortDateString()
+                    </p>
+
+                    <!-- Genre -->
+                    <p class="mb-2">
+                        @movie.Genre
+                    </p>
+
+                    <!-- Details Button -->
+                    <a asp-page="/Details"
+                           asp-route-id="@movie.Id"
+                           class="btn btn-primary btn-sm">
+                        Details
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    }
+</div>
